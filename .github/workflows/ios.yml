@@ -25,7 +25,8 @@ jobs:
             sleep 15; xcrun simctl io "$id" screenshot build/screen.png; sips -s format bmp build/screen.png --out build/screen.bmp > /dev/null
             echo "$((i * 15)) с"; if python3 test/screen.py build/screen.bmp; then ok=1; break; fi
           done
+          sleep 60; xcrun simctl io "$id" screenshot build/screen-later.png
           xcrun simctl spawn "$id" launchctl list | grep life.perekup.game; [ -n "$ok" ]
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'screenshot-${{ matrix.os }}', path: build/screen.png }
+        with: { name: 'screenshot-${{ matrix.os }}', path: build/screen*.png }
