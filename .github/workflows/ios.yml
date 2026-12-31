@@ -21,9 +21,9 @@ jobs:
           xcrun simctl boot "$id"; xcrun simctl bootstatus "$id"
           xcrun simctl install "$id" build/iphonesimulator/Payload/Perekup.app
           xcrun simctl launch "$id" life.perekup.game; ok=
-          for i in $(seq 20); do # ждём город: снимок пустого экрана или надписи весит меньше 400 КБ
-            sleep 15; xcrun simctl io "$id" screenshot build/screen.png; n=$(stat -f %z build/screen.png); echo "$((i * 15)) с: $n"
-            [ "$n" -gt 400000 ] && { ok=1; break; }
+          for i in $(seq 20); do # ждём, пока вместо надписи о загрузке появится город
+            sleep 15; xcrun simctl io "$id" screenshot build/screen.png; sips -s format bmp build/screen.png --out build/screen.bmp > /dev/null
+            echo "$((i * 15)) с"; if python3 test/screen.py build/screen.bmp; then ok=1; break; fi
           done
           xcrun simctl spawn "$id" launchctl list | grep life.perekup.game; [ -n "$ok" ]
       - uses: actions/upload-artifact@v4
