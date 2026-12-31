@@ -26,7 +26,7 @@ const Gfx = {
 
   /* ---------- фасады: цвет, блеск стекла, рельеф, свет в окнах ---------- */
   facade(kind) {
-    const N = 512, U = N / 4, cv = bg => { const c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'); g.fillStyle = bg; g.fillRect(0, 0, N, N); return [c, g]; }, [cc, g] = cv('#fff'), [cl, l] = cv('#000'), [cr, m] = cv('#00e800'), [cb, b] = cv('#a0a0a0'), r = seeded(kind.length * 77 + 5);
+    const N = 512, U = N / 4, cv = bg => { const c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d', { willReadFrequently: true }); g.fillStyle = bg; g.fillRect(0, 0, N, N); return [c, g]; }, [cc, g] = cv('#fff'), [cl, l] = cv('#000'), [cr, m] = cv('#00e800'), [cb, b] = cv('#a0a0a0'), r = seeded(kind.length * 77 + 5);
     const R = (q, col, x, y, w, h) => { q.fillStyle = col; q.fillRect(x, y, w, h); };
     if (kind !== 'glass') for (let i = 0; i < 2600; i++) R(g, r() < .5 ? '#0000000a' : '#ffffff22', r() * N, r() * N, 2 + r() * 5, 1 + r() * 2);
     if (kind === 'brick') for (let y = 0; y < N; y += 8) { R(g, '#0000000f', 0, y, N, 1); R(b, '#8c8c8c', 0, y, N, 1); for (let x = (y / 8 % 2) * 9; x < N; x += 18) { R(g, '#0000000d', x, y, 1, 8); R(b, '#8c8c8c', x, y, 1, 8); if (r() < .18) R(g, r() < .5 ? '#00000012' : '#ffffff30', x, y, 18, 8); } }
@@ -46,7 +46,7 @@ const Gfx = {
       if (p && q < .3) { R(g, '#c9c0b0', a - 12, t + h * .56, w + 24, h * .5); R(g, '#00000030', a - 12, t + h * 1.06, w + 24, 7); for (let k = 0; k < 9; k++) R(g, '#00000018', a - 8 + k * 11, t + h * .6, 2, h * .44); R(b, '#fff', a - 12, t + h * .56, w + 24, h * .5); R(l, '#000', a - 12, t + h * .56, w + 24, h * .5); R(m, '#00d000', a - 12, t + h * .56, w + 24, h * .5); }
       else if (p && q > .88) { R(g, '#eef0ee', a + w + 9, t + 30, 20, 16); R(g, '#7b8486', a + w + 12, t + 33, 12, 10); R(b, '#fff', a + w + 9, t + 30, 20, 16); }
     }
-    const T = (c, srgb) => { const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }, rm = T(cr);
+    const T = (c, srgb) => { const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; World.rn.initTexture(t); return t; }, rm = T(cr); // сразу в видеопамять: на слабом устройстве WebKit под нагрузкой теряет рисунок
     return this.ao(new THREE.MeshStandardMaterial({ map: T(cc, 1), emissiveMap: T(cl, 1), emissive: 0xffffff, emissiveIntensity: 0, vertexColors: true, roughnessMap: rm, metalnessMap: rm, roughness: 1, metalness: 1, bumpMap: T(cb), bumpScale: kind === 'glass' ? .6 : 1.6 }));
   },
   ao(m) { return this.patch(m, [['begin_vertex', 'vY=position.y;vU=normal.y;']], [['color_fragment', 'diffuseColor.rgb*=mix(.62,1.,smoothstep(-.4,4.5,vY))*(1.-uW*.14);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.9,.94,.98),uS*step(.6,vU)*.9);']], 'varying float vY;varying float vU;\n'); }, // мягкая тень у земли

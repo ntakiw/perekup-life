@@ -2,9 +2,9 @@
 const Main = {
   on: false,
   async boot() {
-    const auto = window.claude?.hot; this.icons(); await Promise.race([document.fonts?.load?.('40px "Dela Gothic One"', 'РЫНОК'), sleep(2500)]).catch(() => 0); await Promise.race([new Promise(r => requestAnimationFrame(() => setTimeout(r, 30))), sleep(300)]); // дать показаться надписи о загрузке
+    const auto = window.claude?.hot; this.icons(); await Promise.race([document.fonts?.load?.('40px "Dela Gothic One"', 'РЫНОК'), sleep(2500)]).catch(() => 0); const paint = () => Promise.race([new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 60)))), sleep(1500)]); await paint(); // надпись о загрузке и меню показываются до тяжёлой работы
     try { World.init($('#cv')); } catch (e) { console.error(e); $('#load').textContent = 'Не получилось запустить 3D. Включите аппаратное ускорение (WebGL) в браузере и обновите страницу.'; return; }
-    this.menu(); this.loop(); this.events(); let play = false;
+    this.menu(); this.events(); await paint(); this.loop(); let play = false;
     auto?.snapshot?.(() => { if (this.on) { Core.save(); return { play: 1 }; } return {}; }); auto?.ready?.(d => { play = !!d?.play; if (play && Core.local()) this.play(Core.local()); });
     const use = n => window.claude?.use ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
     use('sample').then(s => { Talk.sample = s; Phone.app === 'settings' && Phone.draw(); });
