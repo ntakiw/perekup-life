@@ -39,6 +39,14 @@ const Core = {
   day: t => Math.floor(t / 1440) + 1,
   season() { return SEASONS[Math.floor((this.day(this.S.t) - 1) / 7) % 4]; },
   seasonNo() { return Math.floor((this.day(this.S.t) - 1) / 7) % 4; },
+  look() { return this.S.look = this.S.look || { ...Man.HERO }; }, // внешность героя
+  /* погода: своя для каждого четырёхчасового отрезка, зависит от сезона и не меняется после загрузки */
+  weather(t) { const k = Math.floor(t / 240); if (k <= 2) return 'clear'; const h = Math.abs(Math.sin(k * 127.1 + 3.7) * 43758.5453) % 1, W = [[.5, .75, .93, 1], [.68, .87, .97, 1], [.32, .6, .87, 1], [.4, .62, .62, .7]][Math.floor((this.day(t) - 1) / 7) % 4]; return h < W[0] ? 'clear' : h < W[1] ? 'cloud' : h < W[2] ? 'rain' : h < W[3] ? 'fog' : 'snow'; },
+  /* топливо и заряд, 0–100 % */
+  fuel(it) { return it.fuel ??= R.i(28, 72); },
+  fuelCost(it, n) { const m = MODEL[it.m]; return Math.max(1, Math.round(n * (m.type === 'kick' ? .04 : m.brand === 'Tesla' ? .22 : isCar(m) ? .62 : .16))); },
+  refuel(it, n, where = 'АЗС', mul = 1) { n = Math.min(n, 100 - this.fuel(it)); if (n < 1) return 'Бак уже полный'; if (!this.pay(this.fuelCost(it, n) * mul, 'travel', where)) return 'Не хватает денег'; it.fuel += n; return ''; },
+  wash(it) { if (it.washed && this.S.t - it.washed < 1440) return 'Машина ещё чистая'; if (!this.pay(8, 'repair', 'Мойка')) return 'Не хватает денег'; it.washed = this.S.t; if (it.cond < 90) it.cond++; return ''; },
   later(min, type, data) { this.S.q.push({ t: this.S.t + min, type, data }); this.S.q.sort((a, b) => a.t - b.t); },
   tick(min) {
     const S = this.S, end = S.t + min;

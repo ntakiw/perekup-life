@@ -15,13 +15,14 @@
 <div id="hud">
   <div id="wallet"><div class="tag big" id="cash">500 €</div><small id="bankv"></small></div>
   <button id="level" data-a="open:prof" aria-label="Профиль"><b id="lvl">1</b><span><small id="rank"></small><i><u id="xp"></u></i></span></button>
-  <button id="time" data-a="open:wait" aria-label="Подождать"><b id="clock">09:00</b><small id="day"></small></button>
+  <button id="time" data-a="open:wait" aria-label="Подождать"><i id="wx"></i><span><b id="clock">09:00</b><small id="day"></small></span></button>
   <button id="minib" data-a="open:map" aria-label="Карта"><canvas id="mini"></canvas></button>
   <div id="goal"></div>
-  <nav id="dock"><button data-a="open:inv" aria-label="Инвентарь"></button><button data-a="open:biz" aria-label="Бизнес"></button><button data-a="ptoggle" id="phonebtn" aria-label="Телефон"></button></nav>
+  <nav id="dock"></nav>
   <button id="prompt" data-a="use" hidden><kbd>E</kbd><span id="ptext"></span></button>
-  <div id="speed" hidden><b id="kmh">0</b><small>км/ч</small></div>
-  <button id="carbtn" class="b" data-a="car" hidden>Выйти из машины</button>
+  <div id="speed" hidden><svg viewBox="0 0 200 176" aria-hidden="true"><path class="tr" pathLength="100" d="M35 151A88 88 0 1 1 165 151"/><path id="arc" pathLength="100" d="M35 151A88 88 0 1 1 165 151"/><path class="red" pathLength="100" d="M35 151A88 88 0 1 1 165 151"/></svg><b id="kmh">0</b><small>км/ч</small><em id="gear">1</em><div id="ftank"><i></i><u><s id="fuel"></s></u></div></div>
+  <div id="cbtn" hidden></div>
+  <button id="carbtn" class="b" data-a="car" hidden><kbd>F</kbd> Выйти</button>
   <div id="test" hidden><b>Тест-драйв</b><span id="testinfo"></span><button class="b p" data-a="endtest">Вернуться к продавцу</button></div>
   <div id="fps" hidden></div>
   <div id="joy" aria-hidden="true"><i id="knob"></i></div>
@@ -44,6 +45,6 @@
 <div id="fade" aria-hidden="true"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
-<script src="js/data.js"></script><script src="js/core.js"></script><script src="js/talk.js"></script><script src="js/art.js"></script><script src="js/audio.js"></script><script src="js/gfx.js"></script><script src="js/world.js"></script><script src="js/ui.js"></script><script src="js/phone.js"></script><script src="js/deal.js"></script><script src="js/main.js"></script>
+<script src="js/data.js"></script><script src="js/core.js"></script><script src="js/talk.js"></script><script src="js/art.js"></script><script src="js/audio.js"></script><script src="js/gfx.js"></script><script src="js/man.js"></script><script src="js/cars.js"></script><script src="js/fx.js"></script><script src="js/world.js"></script><script src="js/ui.js"></script><script src="js/phone.js"></script><script src="js/deal.js"></script><script src="js/main.js"></script>
 </body>
 </html>
