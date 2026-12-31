@@ -20,9 +20,12 @@ jobs:
           id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(next(d['udid'] for v in json.load(sys.stdin)['devices'].values() for d in v if d['name'].startswith('iPhone')))")
           xcrun simctl boot "$id"; xcrun simctl bootstatus "$id"
           xcrun simctl install "$id" build/iphonesimulator/Payload/Perekup.app
-          xcrun simctl launch "$id" life.perekup.game; sleep 25
-          xcrun simctl io "$id" screenshot build/screen.png
-          xcrun simctl spawn "$id" launchctl list | grep life.perekup.game
+          xcrun simctl launch "$id" life.perekup.game; ok=
+          for i in $(seq 20); do # ждём город: снимок пустого экрана или надписи весит меньше 400 КБ
+            sleep 15; xcrun simctl io "$id" screenshot build/screen.png; n=$(stat -f %z build/screen.png); echo "$((i * 15)) с: $n"
+            [ "$n" -gt 400000 ] && { ok=1; break; }
+          done
+          xcrun simctl spawn "$id" launchctl list | grep life.perekup.game; [ -n "$ok" ]
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'screenshot-${{ matrix.os }}', path: build/screen.png }

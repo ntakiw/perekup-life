@@ -2,7 +2,7 @@
 const Main = {
   on: false,
   async boot() {
-    const auto = window.claude?.hot; this.icons(); await Promise.race([document.fonts?.load?.('40px "Dela Gothic One"', 'РЫНОК'), sleep(2500)]).catch(() => 0);
+    const auto = window.claude?.hot; this.icons(); await Promise.race([document.fonts?.load?.('40px "Dela Gothic One"', 'РЫНОК'), sleep(2500)]).catch(() => 0); await Promise.race([new Promise(r => requestAnimationFrame(() => setTimeout(r, 30))), sleep(300)]); // дать показаться надписи о загрузке
     try { World.init($('#cv')); } catch (e) { console.error(e); $('#load').textContent = 'Не получилось запустить 3D. Включите аппаратное ускорение (WebGL) в браузере и обновите страницу.'; return; }
     this.menu(); this.loop(); this.events(); let play = false;
     auto?.snapshot?.(() => { if (this.on) { Core.save(); return { play: 1 }; } return {}; }); auto?.ready?.(d => { play = !!d?.play; if (play && Core.local()) this.play(Core.local()); });
